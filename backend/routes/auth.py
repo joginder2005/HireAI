@@ -28,21 +28,28 @@ def user_registeration(details:UserRegister):
 
 
 #login
+# login
 @router.post("/login")
-def Loginuser(data:loginUser):
-    user=users_collection.find_one({"email":data.email})
+def Loginuser(data: loginUser):
+    user = users_collection.find_one({"email": data.email})
 
     if not user:
-        raise HTTPException(status_code=401,detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    verified= verify_hash_password(data.password,user["password"])
+    verified = verify_hash_password(data.password, user["password"])
 
     if not verified:
-        raise HTTPException(status_code=401,detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    token=create_access_token(str(user["_id"]))
+    token = create_access_token(str(user["_id"]))
     return {
-        "message":"Login Successfully",
-        "access_token":token,
-        "token_type":"bearer"
+        "message": "Login Successfully",
+        "access_token": token,
+        "token_type": "bearer",
+        "user": {
+            "id": str(user["_id"]),
+            "username": user["username"],
+            "email": user["email"],
+            "role": user["role"],
+        },
     }

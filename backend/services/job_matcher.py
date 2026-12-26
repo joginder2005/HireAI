@@ -113,6 +113,7 @@ def match_candidate_with_job(candidate, job):
         education_score
     )
 
+    
     return {
         "job_id": str(job["_id"]),
         "job_title": job.get("title"),

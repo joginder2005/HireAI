@@ -6,6 +6,7 @@ from bson import ObjectId
 from pymupdf import FileDataError
 from requests.exceptions import RequestException
 from services.resume_parser import extract_resume_text
+from services.rag_service import store_resume_chunks
 import cloudinary.uploader
 import os
 import uuid
@@ -146,7 +147,6 @@ def upload_resume(file:UploadFile=File(...),current_user:dict=Depends(get_curren
     }
 
 
-
 @router.post("/parse-resume")
 def parse_resume(
     current_user: dict = Depends(get_current_user)
@@ -202,6 +202,7 @@ def parse_resume(
             detail="No text found. This PDF may be scanned and require OCR."
         )
 
+    # 6. Save extracted text in candidate profile
     profile_collection.update_one(
         {"_id": current_user["_id"]},
         {
@@ -211,8 +212,18 @@ def parse_resume(
         }
     )
 
+    # 7. Generate chunks & embeddings and save in resume_chunks collection
+    try:
+        chunks_count = store_resume_chunks(str(current_user["_id"]), resume_text)
+    except Exception as e:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Resume parsed, but failed to generate embeddings: {str(e)}"
+        )
+
     return {
-        "message": "Resume parsed successfully",
+        "message": "Resume parsed and indexed successfully",
         "characters_extracted": len(resume_text),
+        "chunks_stored": chunks_count,
         "resume_text": resume_text
     }
