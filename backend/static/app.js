@@ -22,6 +22,43 @@ const ROUTES = {
   appsStatus: (appId) => `${R.appsBasePrefix || "/applications/"}${appId}/status`
 };
 
+// ---------- SHARED UI CLASSES (consistent sizing & structure) ----------
+const UI = {
+  btnPrimary: "inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap",
+  btnPrimaryLg: "inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap",
+  btnIndigoLg: "inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-60 text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap",
+  btnDark: "inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-900 disabled:opacity-60 text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap",
+  btnSecondary: "inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 disabled:opacity-50 text-slate-700 text-sm font-semibold rounded-xl transition cursor-pointer whitespace-nowrap",
+  btnSoftBlue: "inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 disabled:opacity-50 text-blue-700 text-sm font-semibold rounded-xl transition cursor-pointer whitespace-nowrap",
+  btnSoftDanger: "inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-red-50 hover:bg-red-100 border border-red-200 disabled:opacity-50 text-red-600 text-sm font-semibold rounded-xl transition cursor-pointer whitespace-nowrap",
+  btnGhost: "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-sm font-medium rounded-xl transition cursor-pointer whitespace-nowrap",
+  btnHeroWhite: "inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-blue-50 text-blue-700 text-sm font-bold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap",
+  btnHeroGlass: "inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold rounded-xl transition cursor-pointer whitespace-nowrap",
+  input: "w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition",
+  select: "w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition",
+  label: "block text-sm font-semibold text-slate-700 mb-1.5",
+  card: "bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-sm"
+};
+
+// ---------- ICONS ----------
+function icon(name, cls = "w-5 h-5 shrink-0") {
+  const paths = {
+    dashboard: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />`,
+    user: `<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />`,
+    briefcase: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />`,
+    sparkles: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />`,
+    inbox: `<path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />`,
+    chat: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />`,
+    mic: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />`,
+    plus: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />`,
+    check: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />`,
+    upload: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />`,
+    copy: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />`,
+    arrowRight: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />`
+  };
+  return `<svg class="${cls}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${paths[name] || ""}</svg>`;
+}
+
 // ---------- STATE ----------
 const state = {
   isSignup: false,
@@ -33,6 +70,7 @@ const state = {
   recommendedJobs: [],
   recMeta: { page: 1, limit: 9, total_pages: 1, min_score: 0 },
   applications: [],
+  appStatusFilter: "all",
   appsRouteError: false,
   profile: null,
   ragResult: null,
@@ -49,25 +87,25 @@ const state = {
 
 const NAV_CONFIG = {
   candidate: [
-    { id: "cand-dashboard", label: "Dashboard" },
-    { id: "cand-profile", label: "My Profile & Resume" },
-    { id: "cand-jobs", label: "Browse Jobs" },
-    { id: "cand-recommended", label: "Recommended Jobs" },
-    { id: "cand-apps", label: "My Applications" }
+    { id: "cand-dashboard", label: "Dashboard", icon: "dashboard" },
+    { id: "cand-profile", label: "My Profile & Resume", icon: "user" },
+    { id: "cand-jobs", label: "Browse Jobs", icon: "briefcase" },
+    { id: "cand-recommended", label: "Recommended Jobs", icon: "sparkles" },
+    { id: "cand-apps", label: "My Applications", icon: "inbox" }
   ],
   recruiter: [
-    { id: "rec-dashboard", label: "Dashboard" },
-    { id: "rec-jobs", label: "Manage Jobs" },
-    { id: "rec-apps", label: "Applications" },
-    { id: "rec-rag", label: "Resume RAG Q&A" },
-    { id: "rec-interview", label: "AI Interview Gen" }
+    { id: "rec-dashboard", label: "Dashboard", icon: "dashboard" },
+    { id: "rec-jobs", label: "Manage Jobs", icon: "briefcase" },
+    { id: "rec-apps", label: "Applications", icon: "inbox" },
+    { id: "rec-rag", label: "Resume RAG Q&A", icon: "chat" },
+    { id: "rec-interview", label: "AI Interview Gen", icon: "mic" }
   ],
   admin: [
-    { id: "adm-dashboard", label: "Overview" },
-    { id: "adm-jobs", label: "All Jobs" },
-    { id: "adm-apps", label: "All Applications" },
-    { id: "rec-rag", label: "Resume RAG Q&A" },
-    { id: "rec-interview", label: "AI Interview Gen" }
+    { id: "adm-dashboard", label: "Overview", icon: "dashboard" },
+    { id: "adm-jobs", label: "All Jobs", icon: "briefcase" },
+    { id: "adm-apps", label: "All Applications", icon: "inbox" },
+    { id: "rec-rag", label: "Resume RAG Q&A", icon: "chat" },
+    { id: "rec-interview", label: "AI Interview Gen", icon: "mic" }
   ]
 };
 
@@ -112,7 +150,7 @@ function toast(message, type = "success") {
   };
   const el = document.createElement("div");
   el.dataset.toastMsg = message;
-  el.className = `px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium fade-in break-words ${colors[type] || colors.info}`;
+  el.className = `px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in break-words ${colors[type] || colors.info}`;
   el.textContent = message;
   container.appendChild(el);
   setTimeout(() => el.remove(), 4000);
@@ -242,18 +280,26 @@ function statusSelectClasses(status) {
 }
 
 function openRagForCandidate(candidateId) {
-  if (state.ragCandidateId !== candidateId) state.ragResult = null;
-  state.ragCandidateId = candidateId;
+  const cid = String(candidateId || "");
+  if (state.ragCandidateId !== cid) state.ragResult = null;
+  state.ragCandidateId = cid;
   switchTab("rec-rag");
 }
 
 function openInterviewForApplication(candidateId, jobId) {
-  if (state.intCandidateId !== candidateId || state.intJobId !== jobId) {
+  const cid = String(candidateId || "");
+  const jid = String(jobId || "");
+  if (state.intCandidateId !== cid || state.intJobId !== jid) {
     state.interviewResult = null;
   }
-  state.intCandidateId = candidateId;
-  state.intJobId = jobId;
+  state.intCandidateId = cid;
+  state.intJobId = jid;
   switchTab("rec-interview");
+}
+
+function setAppStatusFilter(status) {
+  state.appStatusFilter = status || "all";
+  renderView();
 }
 
 function formatCurrency(val) {
@@ -274,7 +320,7 @@ function statusBadge(status) {
     active: "bg-emerald-100 text-emerald-700",
     closed: "bg-slate-200 text-slate-600"
   };
-  return `<span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full capitalize ${map[s] || map.pending}">${escapeHtml(s)}</span>`;
+  return `<span class="inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full capitalize ${map[s] || map.pending}">${escapeHtml(s)}</span>`;
 }
 
 function formatRichValue(val) {
@@ -283,13 +329,13 @@ function formatRichValue(val) {
     return `<p class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">${escapeHtml(val)}</p>`;
   }
   if (Array.isArray(val)) {
-    if (!val.length) return `<span class="text-xs text-slate-400">None</span>`;
+    if (!val.length) return `<span class="text-sm text-slate-400">None</span>`;
     if (val.every((i) => typeof i === "string" || typeof i === "number")) {
       return `<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">${val.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
     }
     return `<div class="space-y-3">${val.map((item, idx) => `
-      <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
-        <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1">Item ${idx + 1}</div>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+        <div class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">Item ${idx + 1}</div>
         ${formatRichValue(item)}
       </div>`).join("")}</div>`;
   }
@@ -477,6 +523,7 @@ function logout(msg = "Logged out.") {
   state.jobs = [];
   state.recommendedJobs = [];
   state.applications = [];
+  state.appStatusFilter = "all";
   state.profile = null;
   state.ragResult = null;
   state.ragCandidateId = "";
@@ -494,20 +541,23 @@ function logout(msg = "Logged out.") {
 async function verifySession() {
   try {
     const res = await apiFetch(ROUTES.userProfile);
+    const uid = escapeHtml(res.user_id || state.user.id);
     document.getElementById("user-info-content").innerHTML = `
-      <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-semibold">
+      <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-sm font-semibold">
         ${escapeHtml(res.message || "Protected profile verified")}
       </div>
-      <div class="space-y-2.5 text-sm">
+      <div class="space-y-3 text-sm">
         <div class="flex justify-between gap-2"><span class="text-slate-500">Username</span><span class="font-semibold">${escapeHtml(state.user.name)}</span></div>
         <div class="flex justify-between gap-2"><span class="text-slate-500">Email</span><span class="font-medium truncate">${escapeHtml(state.user.email)}</span></div>
         <div class="flex justify-between gap-2"><span class="text-slate-500">Role</span><span class="font-semibold capitalize">${escapeHtml(state.user.role)}</span></div>
-        <div class="pt-2 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs text-slate-500">User ID</span>
-            <button onclick="copyText('${escapeHtml(res.user_id || state.user.id)}', 'User ID')" class="text-xs font-semibold text-blue-600 hover:underline">Copy</button>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">User ID</span>
+            <button onclick="copyText('${uid}', 'User ID')" class="${UI.btnSoftBlue} py-1.5 px-3 text-xs">
+              ${icon("copy", "w-3.5 h-3.5")} Copy
+            </button>
           </div>
-          <div class="font-mono text-xs bg-slate-50 border border-slate-200 rounded-lg p-2 break-all">${escapeHtml(res.user_id || state.user.id)}</div>
+          <div class="font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 break-all">${uid}</div>
         </div>
       </div>`;
     document.getElementById("user-info-modal").classList.remove("hidden");
@@ -533,12 +583,13 @@ function renderSidebar() {
   const items = NAV_CONFIG[state.user.role] || [];
   document.getElementById("sidebar-nav").innerHTML = items.map((item) => `
     <button onclick="switchTab('${item.id}')"
-      class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
+      class="w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl text-sm font-medium transition cursor-pointer ${
         state.activeTab === item.id
           ? "bg-blue-600 text-white shadow-sm"
           : "text-slate-300 hover:bg-slate-800 hover:text-white"
       }">
-      ${escapeHtml(item.label)}
+      ${icon(item.icon, "w-5 h-5 shrink-0 opacity-90")}
+      <span>${escapeHtml(item.label)}</span>
     </button>
   `).join("");
 }
@@ -579,45 +630,47 @@ async function viewJobDetail(jobId) {
     const skills = Array.isArray(job.skills) ? job.skills : [];
     const jid = escapeHtml(job._id || job.id || jobId);
     document.getElementById("job-detail-content").innerHTML = `
-      <div class="flex flex-wrap items-start justify-between gap-2">
+      <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span class="text-xs font-semibold text-blue-600 uppercase tracking-wide">${escapeHtml(job.employment_time || "full-time")}</span>
-          <h3 class="text-xl font-bold text-slate-900 mt-1">${escapeHtml(job.title || "Role")}</h3>
-          <p class="text-sm text-slate-500 mt-0.5">${escapeHtml(job.location || "Remote")}</p>
+          <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">${escapeHtml(job.employment_time || "full-time")}</span>
+          <h3 class="text-2xl font-bold text-slate-900 mt-1">${escapeHtml(job.title || "Role")}</h3>
+          <p class="text-sm text-slate-500 mt-1">${escapeHtml(job.location || "Remote")}</p>
         </div>
         ${statusBadge(job.status || "active")}
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Experience</div>
-          <div class="text-sm font-bold mt-0.5">${job.min_experience ?? 0}–${job.max_experience ?? 0} yrs</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Experience</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">${job.min_experience ?? 0}–${job.max_experience ?? 0} yrs</div>
         </div>
-        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Salary Range</div>
-          <div class="text-sm font-bold mt-0.5">${formatCurrency(job.salary_min)} – ${formatCurrency(job.salary_max)}</div>
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Salary Range</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">${formatCurrency(job.salary_min)} – ${formatCurrency(job.salary_max)}</div>
         </div>
-        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl col-span-2 sm:col-span-1">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Education</div>
-          <div class="text-sm font-bold mt-0.5">${escapeHtml(job.education_required || "Any")}</div>
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Education</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(job.education_required || "Any")}</div>
         </div>
       </div>
       <div>
-        <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">Description</div>
+        <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Description</div>
         <p class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">${escapeHtml(job.description || "")}</p>
       </div>
       ${skills.length ? `
         <div>
           <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Required Skills</div>
           <div class="flex flex-wrap gap-2">
-            ${skills.map((s) => `<span class="px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 rounded-full">${escapeHtml(s)}</span>`).join("")}
+            ${skills.map((s) => `<span class="px-3 py-1 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 rounded-full">${escapeHtml(s)}</span>`).join("")}
           </div>
         </div>` : ""}
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-        <button onclick="copyText('${jid}', 'Job ID')" class="text-xs font-medium text-slate-400 hover:text-blue-600" title="${jid}">Copy Job ID</button>
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="copyText('${jid}', 'Job ID')" class="${UI.btnGhost}" title="${jid}">
+          ${icon("copy", "w-4 h-4")} Copy Job ID
+        </button>
         ${state.user.role === "candidate" ? `
-          <div class="flex gap-2">
-            <button onclick="closeJobDetailModal(); explainJob('${jid}')" class="px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-xs font-semibold rounded-lg">AI Match</button>
-            <button onclick="closeJobDetailModal(); applyJob('${jid}')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg">Apply Now</button>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="closeJobDetailModal(); explainJob('${jid}')" class="${UI.btnSoftBlue}">AI Match</button>
+            <button onclick="closeJobDetailModal(); applyJob('${jid}')" class="${UI.btnPrimary}">Apply Now</button>
           </div>` : ""}
       </div>`;
     document.getElementById("job-detail-modal").classList.remove("hidden");
@@ -664,7 +717,7 @@ function updateCoverCount() {
   const len = document.getElementById("apply-cover-letter").value.trim().length;
   const el = document.getElementById("cover-letter-count");
   el.textContent = `${len} / 20 min`;
-  el.className = `text-[11px] font-medium ${len >= 20 ? "text-emerald-600" : "text-slate-400"}`;
+  el.className = `text-xs font-medium ${len >= 20 ? "text-emerald-600" : "text-slate-400"}`;
 }
 
 function closeExplainModal() {
@@ -679,48 +732,157 @@ function renderView() {
 
   // DASHBOARDS
   if (t === "cand-dashboard" || t === "rec-dashboard" || t === "adm-dashboard") {
+    const isCand = state.user.role === "candidate";
     const roleLabel = state.user.role.charAt(0).toUpperCase() + state.user.role.slice(1);
     title.textContent = `${roleLabel} Dashboard`;
-    const resumeReady = !!(state.profile?.resume_analysis);
+
+    const hasProfile = !!state.profile;
+    const hasResumePdf = !!state.profile?.resume_url;
+    const resumeReady = !!state.profile?.resume_analysis;
+    const recentApps = state.applications.slice(0, 5);
+    const shortlistedCount = state.applications.filter((a) => ["shortlisted", "interview", "selected"].includes((a.status || "").toLowerCase())).length;
 
     main.innerHTML = `
-      <div class="space-y-6">
-        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white rounded-2xl p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-md">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-blue-100">${roleLabel} Workspace</p>
-            <h2 class="text-2xl font-bold mt-1">Welcome back, ${escapeHtml(state.user.name)}</h2>
-            <p class="text-sm text-blue-100/90 mt-1">Manage your hiring pipeline, AI tools, and applications from one place.</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-100">${roleLabel} Workspace</p>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1.5">Welcome back, ${escapeHtml(state.user.name)}</h2>
+            <p class="text-sm sm:text-base text-blue-100/90 mt-1.5 max-w-2xl">
+              ${isCand
+                ? "Keep your resume updated to unlock AI-powered job matching and track every application in one place."
+                : "Manage active openings, screen applicants faster, and run AI-powered resume Q&A and interview prep."}
+            </p>
           </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            ${state.user.role === "candidate" ? `
-              <button onclick="switchTab('cand-profile')" class="px-4 py-2 bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold rounded-lg transition">My Profile &amp; Resume</button>
-              <button onclick="switchTab('cand-recommended')" class="px-4 py-2 bg-blue-500/30 border border-white/25 hover:bg-blue-500/40 text-white text-xs font-semibold rounded-lg transition">Recommended Jobs</button>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            ${isCand ? `
+              <button onclick="switchTab('cand-profile')" class="${UI.btnHeroWhite}">
+                ${icon("user", "w-4 h-4")} Profile &amp; Resume
+              </button>
+              <button onclick="switchTab('cand-recommended')" class="${UI.btnHeroGlass}">
+                ${icon("sparkles", "w-4 h-4")} Recommended Jobs
+              </button>
             ` : `
-              <button onclick="openJobModal()" class="px-4 py-2 bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold rounded-lg transition">+ Create Job</button>
-              <button onclick="switchTab('rec-rag')" class="px-4 py-2 bg-blue-500/30 border border-white/25 hover:bg-blue-500/40 text-white text-xs font-semibold rounded-lg transition">Resume RAG Q&amp;A</button>
+              <button onclick="openJobModal()" class="${UI.btnHeroWhite}">
+                ${icon("plus", "w-4 h-4")} Create Job
+              </button>
+              <button onclick="switchTab('rec-apps')" class="${UI.btnHeroGlass}">
+                ${icon("inbox", "w-4 h-4")} View Applications
+              </button>
             `}
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Total Jobs</div>
-            <div class="text-3xl font-extrabold text-slate-900 mt-2">${state.jobsMeta.total_jobs}</div>
-            <p class="text-xs text-slate-400 mt-1">Active job postings</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500 uppercase">${state.user.role === "candidate" ? "Resume & AI Status" : "Applications"}</div>
-            <div class="text-2xl font-extrabold mt-2 ${state.user.role === "candidate" ? (resumeReady ? "text-emerald-600" : "text-amber-600") : "text-slate-900"}">
-              ${state.user.role === "candidate"
-                ? (resumeReady ? "Ready" : (state.profile ? "Pending Upload" : "No Profile"))
-                : state.applications.length}
+          <button onclick="switchTab('${isCand ? "cand-jobs" : (state.user.role === "admin" ? "adm-jobs" : "rec-jobs")}')"
+            class="text-left bg-white border border-slate-200/90 hover:border-blue-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Active Jobs</span>
+              <span class="p-2.5 rounded-xl bg-blue-50 text-blue-600">${icon("briefcase", "w-5 h-5")}</span>
             </div>
-            <p class="text-xs text-slate-400 mt-1">${state.user.role === "candidate" ? (resumeReady ? "Indexed for AI matching" : "Complete profile & upload PDF") : "Tracked applications"}</p>
+            <div class="text-3xl font-extrabold text-slate-900 mt-3">${state.jobsMeta.total_jobs}</div>
+            <p class="text-sm text-slate-500 mt-1">${isCand ? "Open roles to explore" : "Posted openings"}</p>
+          </button>
+
+          <button onclick="switchTab('${isCand ? "cand-profile" : (state.user.role === "admin" ? "adm-apps" : "rec-apps")}')"
+            class="text-left bg-white border border-slate-200/90 hover:border-emerald-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">${isCand ? "Resume & AI Status" : "Applications"}</span>
+              <span class="p-2.5 rounded-xl ${isCand ? (resumeReady ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600") : "bg-indigo-50 text-indigo-600"}">
+                ${icon(isCand ? "sparkles" : "inbox", "w-5 h-5")}
+              </span>
+            </div>
+            <div class="text-3xl font-extrabold mt-3 ${isCand ? (resumeReady ? "text-emerald-600" : "text-amber-600") : "text-slate-900"}">
+              ${isCand ? (resumeReady ? "Ready" : (hasProfile ? "Pending" : "Setup")) : state.applications.length}
+            </div>
+            <p class="text-sm text-slate-500 mt-1">
+              ${isCand
+                ? (resumeReady ? "Indexed for AI matching" : "Upload & process your PDF")
+                : `${shortlistedCount} shortlisted or selected`}
+            </p>
+          </button>
+
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">${isCand ? "My Applications" : "Signed In As"}</span>
+              <span class="p-2.5 rounded-xl bg-slate-100 text-slate-600">${icon(isCand ? "inbox" : "user", "w-5 h-5")}</span>
+            </div>
+            <div class="${isCand ? "text-3xl" : "text-xl"} font-extrabold text-slate-900 mt-3 truncate">
+              ${isCand ? state.applications.length : escapeHtml(state.user.name)}
+            </div>
+            <p class="text-sm text-slate-500 mt-1 truncate">
+              ${isCand ? "Submitted applications" : escapeHtml(state.user.email)}
+            </p>
           </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Signed In As</div>
-            <div class="text-lg font-bold text-slate-900 mt-2 truncate">${escapeHtml(state.user.name)}</div>
-            <p class="text-xs text-slate-400 mt-1 truncate">${escapeHtml(state.user.email)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div class="${UI.card} lg:col-span-3 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Recent Applications</h3>
+                <p class="text-sm text-slate-500">${isCand ? "Latest updates on your submissions" : "Most recent candidates who applied"}</p>
+              </div>
+              <button onclick="switchTab('${isCand ? "cand-apps" : (state.user.role === "admin" ? "adm-apps" : "rec-apps")}')" class="${UI.btnSecondary}">
+                View All ${icon("arrowRight", "w-4 h-4")}
+              </button>
+            </div>
+            ${!recentApps.length ? `
+              <div class="p-8 bg-slate-50 border border-dashed border-slate-200 rounded-xl text-center">
+                <p class="text-sm font-medium text-slate-600">No applications yet.</p>
+              </div>
+            ` : `
+              <div class="divide-y divide-slate-100">
+                ${recentApps.map((app) => `
+                  <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-slate-900 truncate">
+                        ${escapeHtml(isCand ? getAppJobTitle(app) : getAppCandidateName(app))}
+                      </div>
+                      <div class="text-xs text-slate-500 mt-0.5 truncate">
+                        ${escapeHtml(isCand ? (getAppJobLocation(app) || "Remote") : getAppJobTitle(app))}
+                      </div>
+                    </div>
+                    ${statusBadge(app.status || "pending")}
+                  </div>`).join("")}
+              </div>`}
+          </div>
+
+          <div class="${UI.card} lg:col-span-2 space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">${isCand ? "AI Readiness Checklist" : "Quick Actions"}</h3>
+            ${isCand ? `
+              <div class="space-y-3">
+                ${[
+                  { done: hasProfile, label: "Create candidate profile", sub: "Add contact details, skills & experience" },
+                  { done: hasResumePdf, label: "Upload PDF resume", sub: "Attach your latest CV" },
+                  { done: resumeReady, label: "Complete AI analysis", sub: "Unlock match scores & recommendations" }
+                ].map((step) => `
+                  <div class="flex items-start gap-3 p-3.5 rounded-xl border ${step.done ? "bg-emerald-50/70 border-emerald-200" : "bg-slate-50 border-slate-200"}">
+                    <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${step.done ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-500"}">
+                      ${icon("check", "w-3.5 h-3.5")}
+                    </span>
+                    <div>
+                      <div class="text-sm font-semibold text-slate-900">${step.label}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">${step.sub}</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+              <button onclick="switchTab('cand-profile')" class="${UI.btnPrimaryLg} w-full">
+                ${resumeReady ? "Manage Profile & Resume" : "Finish Setup"}
+              </button>
+            ` : `
+              <div class="space-y-3">
+                <button onclick="openJobModal()" class="${UI.btnPrimaryLg} w-full justify-start">
+                  ${icon("plus", "w-5 h-5")} Post a New Job
+                </button>
+                <button onclick="switchTab('rec-rag')" class="${UI.btnSoftBlue} w-full py-3 justify-start">
+                  ${icon("chat", "w-5 h-5")} Ask AI About a Resume
+                </button>
+                <button onclick="switchTab('rec-interview')" class="${UI.btnSecondary} w-full py-3 justify-start">
+                  ${icon("mic", "w-5 h-5")} Generate Interview Questions
+                </button>
+              </div>
+            `}
           </div>
         </div>
       </div>`;
@@ -734,86 +896,83 @@ function renderView() {
     const isExisting = !!state.profile;
     const analysis = p.resume_analysis;
     const resumeBadge = analysis
-      ? `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">Processed &amp; Ready</span>`
+      ? `<span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">Processed &amp; Ready</span>`
       : (p.resume_url
-        ? `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Uploaded — Needs Processing</span>`
-        : `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-600">Not Uploaded</span>`);
+        ? `<span class="px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Uploaded — Needs Processing</span>`
+        : `<span class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-600">Not Uploaded</span>`);
 
     main.innerHTML = `
-      <div class="max-w-3xl space-y-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h2 class="text-base font-bold text-slate-900">${isExisting ? "Profile Details" : "Create Candidate Profile"}</h2>
-          <p class="text-xs text-slate-500 mt-1 mb-5">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="${UI.card}">
+          <h2 class="text-lg font-bold text-slate-900">${isExisting ? "Profile Details" : "Create Candidate Profile"}</h2>
+          <p class="text-sm text-slate-500 mt-1 mb-6">
             ${isExisting ? "Keep your contact info, skills, and experience up to date." : "Create your profile first to unlock PDF resume upload and AI job matching."}
           </p>
-          <form onsubmit="handleSaveProfile(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onsubmit="handleSaveProfile(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name * (min 2 chars)</label>
-                <input id="prof-name" type="text" required minlength="2" value="${escapeHtml(p.full_name || p.name || state.user.name)}"
-                  class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <label class="${UI.label}">Full Name * (min 2 chars)</label>
+                <input id="prof-name" type="text" required minlength="2" value="${escapeHtml(p.full_name || p.name || state.user.name)}" class="${UI.input}" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone *</label>
-                <input id="prof-phone" type="text" required value="${escapeHtml(p.phone || "")}" placeholder="+91 9876543210"
-                  class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <label class="${UI.label}">Phone *</label>
+                <input id="prof-phone" type="text" required value="${escapeHtml(p.phone || "")}" placeholder="+91 9876543210" class="${UI.input}" />
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Education *</label>
-                <input id="prof-edu" type="text" required value="${escapeHtml(p.education || "")}" placeholder="B.Tech / B.E CSE"
-                  class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <label class="${UI.label}">Education *</label>
+                <input id="prof-edu" type="text" required value="${escapeHtml(p.education || "")}" placeholder="B.Tech / B.E CSE" class="${UI.input}" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Experience (Years) *</label>
-                <input id="prof-exp" type="number" required min="0" step="1" value="${escapeHtml(p.experience ?? 0)}"
-                  class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <label class="${UI.label}">Experience (Years) *</label>
+                <input id="prof-exp" type="number" required min="0" step="1" value="${escapeHtml(p.experience ?? 0)}" class="${UI.input}" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Skills * (comma-separated, min 1)</label>
-              <input id="prof-skills" type="text" required value="${escapeHtml(Array.isArray(p.skills) ? p.skills.join(", ") : (p.skills || ""))}" placeholder="Python, FastAPI, MongoDB, SQL"
-                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <label class="${UI.label}">Skills * (comma-separated, min 1)</label>
+              <input id="prof-skills" type="text" required value="${escapeHtml(Array.isArray(p.skills) ? p.skills.join(", ") : (p.skills || ""))}" placeholder="Python, FastAPI, MongoDB, SQL" class="${UI.input}" />
             </div>
-            <button id="prof-save-btn" type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition">
-              ${isExisting ? "Update Profile" : "Create Profile"}
-            </button>
+            <div class="pt-1">
+              <button id="prof-save-btn" type="submit" class="${UI.btnPrimaryLg}">
+                ${isExisting ? "Update Profile" : "Create Profile"}
+              </button>
+            </div>
           </form>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="${UI.card} space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-base font-bold text-slate-900">Resume (PDF)</h2>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="text-lg font-bold text-slate-900">Resume (PDF)</h2>
                 ${resumeBadge}
               </div>
-              <p class="text-xs text-slate-500 mt-1">One click uploads your PDF, indexes it, and runs AI resume analysis.</p>
+              <p class="text-sm text-slate-500 mt-1">One click uploads your PDF, indexes it, and runs AI resume analysis.</p>
             </div>
-            ${p.resume_url ? `<a href="${escapeHtml(p.resume_url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:underline shrink-0">View Current PDF</a>` : ""}
+            ${p.resume_url ? `<a href="${escapeHtml(p.resume_url)}" target="_blank" rel="noopener noreferrer" class="${UI.btnSoftBlue}">View Current PDF</a>` : ""}
           </div>
 
           ${!isExisting ? `
-            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3.5 text-xs">
+            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 text-sm">
               Save your profile details above first to enable PDF resume upload.
             </div>
           ` : `
-            <input id="resume-file" type="file" accept=".pdf,application/pdf"
-              class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" />
-            <div class="flex flex-wrap gap-2">
-              <button id="upload-process-btn" onclick="uploadAndProcessResume()"
-                class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition">
-                Upload &amp; Process Resume
+            <div class="p-5 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl">
+              <input id="resume-file" type="file" accept=".pdf,application/pdf"
+                class="block w-full text-sm text-slate-700 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="upload-process-btn" onclick="uploadAndProcessResume()" class="${UI.btnIndigoLg}">
+                ${icon("upload", "w-4 h-4")} Upload &amp; Process Resume
               </button>
               ${p.resume_url && !analysis ? `
-                <button id="reprocess-btn" onclick="reprocessExistingResume()"
-                  class="px-4 py-2.5 border border-slate-300 hover:bg-slate-50 disabled:opacity-60 text-slate-700 text-sm font-semibold rounded-lg transition">
+                <button id="reprocess-btn" onclick="reprocessExistingResume()" class="${UI.btnSecondary} py-3 px-5">
                   Process Current PDF
                 </button>` : ""}
             </div>
             ${analysis ? `
-              <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+              <div class="pt-4 border-t border-slate-100 text-sm text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
                 <span><strong>Status:</strong> Ready for AI matching &amp; recruiter Q&amp;A</span>
                 ${Array.isArray(analysis.skills) ? `<span><strong>Detected Skills:</strong> ${analysis.skills.length}</span>` : ""}
                 ${p.resume_text ? `<span><strong>Extracted Length:</strong> ${p.resume_text.length.toLocaleString()} chars</span>` : ""}
@@ -829,94 +988,92 @@ function renderView() {
     title.textContent = t === "rec-jobs" ? "Manage Jobs" : (t === "adm-jobs" ? "All Jobs" : "Browse Jobs");
     const canManage = state.user.role === "recruiter" || state.user.role === "admin";
     const { page, total_pages, total_jobs } = state.jobsMeta;
+    const hasFilters = !!(state.jobSearch || state.jobLocation || state.jobType || state.jobMinExp !== "");
 
     main.innerHTML = `
-      <div class="flex flex-col xl:flex-row gap-3 xl:items-center xl:justify-between mb-5">
-        <form onsubmit="handleJobSearch(event)" class="flex flex-wrap gap-2 items-center">
-          <input id="search-input" type="text" value="${escapeHtml(state.jobSearch)}" placeholder="Search job title…"
-            class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white w-44 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <input id="location-input" type="text" value="${escapeHtml(state.jobLocation)}" placeholder="Location…"
-            class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white w-36 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <select id="type-input" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">All Types</option>
-            <option value="full-time" ${state.jobType === "full-time" ? "selected" : ""}>Full-time</option>
-            <option value="part-time" ${state.jobType === "part-time" ? "selected" : ""}>Part-time</option>
-            <option value="internship" ${state.jobType === "internship" ? "selected" : ""}>Internship</option>
-            <option value="contract" ${state.jobType === "contract" ? "selected" : ""}>Contract</option>
-          </select>
-          <input id="min-exp-input" type="number" min="0" value="${escapeHtml(state.jobMinExp)}" placeholder="Max yrs exp"
-            class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white w-28 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition">Filter</button>
-          ${(state.jobSearch || state.jobLocation || state.jobType || state.jobMinExp !== "") ? `
-            <button type="button" onclick="resetJobFilters()" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900">Clear</button>` : ""}
-        </form>
-
-        <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-500">${total_jobs} job${total_jobs === 1 ? "" : "s"}</span>
-          ${canManage ? `<button onclick="openJobModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">+ Create Job</button>` : ""}
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-sm font-semibold text-slate-700">${total_jobs} job opening${total_jobs === 1 ? "" : "s"}</span>
+            ${canManage ? `<button onclick="openJobModal()" class="${UI.btnPrimary}">${icon("plus", "w-4 h-4")} Create Job</button>` : ""}
+          </div>
+          <form onsubmit="handleJobSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <input id="search-input" type="text" value="${escapeHtml(state.jobSearch)}" placeholder="Search job title…" class="${UI.input} lg:col-span-2" />
+            <input id="location-input" type="text" value="${escapeHtml(state.jobLocation)}" placeholder="Location…" class="${UI.input}" />
+            <select id="type-input" class="${UI.select}">
+              <option value="">All Types</option>
+              <option value="full-time" ${state.jobType === "full-time" ? "selected" : ""}>Full-time</option>
+              <option value="part-time" ${state.jobType === "part-time" ? "selected" : ""}>Part-time</option>
+              <option value="internship" ${state.jobType === "internship" ? "selected" : ""}>Internship</option>
+              <option value="contract" ${state.jobType === "contract" ? "selected" : ""}>Contract</option>
+            </select>
+            <input id="min-exp-input" type="number" min="0" value="${escapeHtml(state.jobMinExp)}" placeholder="Max yrs exp" class="${UI.input}" />
+            <div class="flex gap-2">
+              <button type="submit" class="${UI.btnDark} flex-1">Filter</button>
+              ${hasFilters ? `<button type="button" onclick="resetJobFilters()" class="${UI.btnSecondary}">Clear</button>` : ""}
+            </div>
+          </form>
         </div>
-      </div>
 
-      ${!state.jobs.length ? `
-        <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
-          <p class="text-sm font-medium text-slate-700">No jobs found.</p>
-          <p class="text-xs text-slate-500 mt-1">${canManage ? "Post your first job opening to start receiving applications." : "Try clearing your filters or check back soon."}</p>
-          ${canManage ? `<button onclick="openJobModal()" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">Post a Job</button>` : ""}
-        </div>
-      ` : `
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          ${state.jobs.map((job) => {
-            const jid = escapeHtml(job._id || job.id || "");
-            const skills = Array.isArray(job.skills) ? job.skills : [];
-            return `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-blue-600 capitalize">${escapeHtml(job.employment_time || "full-time")}</span>
-                    ${statusBadge(job.status || "active")}
-                  </div>
-                  <h3 class="text-base font-bold mt-2 text-slate-900">${escapeHtml(job.title || "Untitled Role")}</h3>
-                  <div class="text-xs text-slate-500 mt-1">${escapeHtml(job.location || "Remote")} &bull; ${job.min_experience ?? 0}–${job.max_experience ?? 0} yrs</div>
-                  <div class="text-xs font-semibold text-slate-800 mt-1.5">${formatCurrency(job.salary_min)} – ${formatCurrency(job.salary_max)}</div>
-                  ${job.description ? `<p class="text-xs text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">${escapeHtml(job.description)}</p>` : ""}
-                  ${skills.length ? `
-                    <div class="mt-3 flex flex-wrap gap-1.5">
-                      ${skills.slice(0, 5).map((s) => `<span class="px-2 py-0.5 text-[11px] font-medium bg-slate-100 text-slate-700 rounded-md">${escapeHtml(s)}</span>`).join("")}
-                      ${skills.length > 5 ? `<span class="px-2 py-0.5 text-[11px] text-slate-400">+${skills.length - 5}</span>` : ""}
-                    </div>` : ""}
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
-                  ${state.user.role === "candidate" ? `
-                    <div class="flex gap-2">
-                      <button onclick="applyJob('${jid}')" class="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">Apply</button>
-                      <button onclick="explainJob('${jid}')" class="px-3 py-2 border border-slate-300 hover:bg-slate-50 text-xs font-semibold rounded-lg transition">AI Match</button>
-                      <button onclick="viewJobDetail('${jid}')" class="px-3 py-2 border border-slate-300 hover:bg-slate-50 text-xs font-semibold rounded-lg transition">Details</button>
-                    </div>
-                  ` : `
+        ${!state.jobs.length ? `
+          <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm space-y-3">
+            <p class="text-base font-bold text-slate-800">No jobs found.</p>
+            <p class="text-sm text-slate-500">${canManage ? "Post your first job opening to start receiving applications." : "Try clearing your filters or check back soon."}</p>
+            ${canManage ? `<button onclick="openJobModal()" class="${UI.btnPrimaryLg} mt-2">${icon("plus", "w-4 h-4")} Post a Job</button>` : ""}
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            ${state.jobs.map((job) => {
+              const jid = escapeHtml(job._id || job.id || "");
+              const skills = Array.isArray(job.skills) ? job.skills : [];
+              return `
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                  <div>
                     <div class="flex items-center justify-between gap-2">
-                      <button onclick="copyText('${jid}', 'Job ID')" class="text-xs font-medium text-slate-400 hover:text-blue-600" title="${jid}">Copy ID</button>
-                      <div class="flex gap-3 shrink-0">
-                        <button onclick="viewJobDetail('${jid}')" class="text-xs font-semibold text-slate-600 hover:underline">View</button>
-                        <button onclick="editJobById('${jid}')" class="text-xs font-semibold text-blue-600 hover:underline">Edit</button>
-                        <button onclick="openDeleteModal('${jid}')" class="text-xs font-semibold text-red-500 hover:underline">Delete</button>
-                      </div>
+                      <span class="text-xs font-bold uppercase tracking-wide text-blue-600">${escapeHtml(job.employment_time || "full-time")}</span>
+                      ${statusBadge(job.status || "active")}
                     </div>
-                  `}
-                </div>
-              </div>`;
-          }).join("")}
-        </div>
+                    <h3 class="text-lg font-bold mt-2.5 text-slate-900">${escapeHtml(job.title || "Untitled Role")}</h3>
+                    <div class="text-sm text-slate-500 mt-1">${escapeHtml(job.location || "Remote")} &bull; ${job.min_experience ?? 0}–${job.max_experience ?? 0} yrs</div>
+                    <div class="text-sm font-semibold text-slate-800 mt-2">${formatCurrency(job.salary_min)} – ${formatCurrency(job.salary_max)}</div>
+                    ${job.description ? `<p class="text-sm text-slate-600 mt-3 line-clamp-3 leading-relaxed">${escapeHtml(job.description)}</p>` : ""}
+                    ${skills.length ? `
+                      <div class="mt-4 flex flex-wrap gap-2">
+                        ${skills.slice(0, 5).map((s) => `<span class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-700 rounded-lg">${escapeHtml(s)}</span>`).join("")}
+                        ${skills.length > 5 ? `<span class="px-2.5 py-1 text-xs font-medium text-slate-400">+${skills.length - 5}</span>` : ""}
+                      </div>` : ""}
+                  </div>
 
-        ${total_pages > 1 ? `
-          <div class="mt-6 flex items-center justify-center gap-3">
-            <button onclick="changeJobPage(${page - 1})" ${page <= 1 ? "disabled" : ""}
-              class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 transition">Previous</button>
-            <span class="text-xs font-medium text-slate-600">Page ${page} of ${total_pages}</span>
-            <button onclick="changeJobPage(${page + 1})" ${page >= total_pages ? "disabled" : ""}
-              class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 transition">Next</button>
-          </div>` : ""}
-      `}`;
+                  <div class="mt-5 pt-4 border-t border-slate-100">
+                    ${state.user.role === "candidate" ? `
+                      <div class="flex flex-wrap gap-2.5">
+                        <button onclick="applyJob('${jid}')" class="${UI.btnPrimary} flex-1">Apply Now</button>
+                        <button onclick="explainJob('${jid}')" class="${UI.btnSoftBlue}">AI Match</button>
+                        <button onclick="viewJobDetail('${jid}')" class="${UI.btnSecondary}">Details</button>
+                      </div>
+                    ` : `
+                      <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="viewJobDetail('${jid}')" class="${UI.btnSecondary} flex-1">View</button>
+                        <button onclick="editJobById('${jid}')" class="${UI.btnSoftBlue} flex-1">Edit</button>
+                        <button onclick="openDeleteModal('${jid}')" class="${UI.btnSoftDanger}">Delete</button>
+                        <button onclick="copyText('${jid}', 'Job ID')" class="${UI.btnGhost} px-2.5" title="Copy Job ID (${jid})" aria-label="Copy Job ID">
+                          ${icon("copy", "w-4 h-4")}
+                        </button>
+                      </div>
+                    `}
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+
+          ${total_pages > 1 ? `
+            <div class="pt-2 flex items-center justify-center gap-4">
+              <button onclick="changeJobPage(${page - 1})" ${page <= 1 ? "disabled" : ""} class="${UI.btnSecondary} px-5">Previous</button>
+              <span class="text-sm font-semibold text-slate-600">Page ${page} of ${total_pages}</span>
+              <button onclick="changeJobPage(${page + 1})" ${page >= total_pages ? "disabled" : ""} class="${UI.btnSecondary} px-5">Next</button>
+            </div>` : ""}
+        `}
+      </div>`;
     return;
   }
 
@@ -925,54 +1082,56 @@ function renderView() {
     title.textContent = "Recommended Jobs";
     const { page, total_pages, min_score } = state.recMeta;
     main.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-white border border-slate-200 rounded-xl px-4 py-3">
-        <div class="flex items-center gap-3">
-          <label for="rec-score-input" class="text-xs font-semibold text-slate-700">Min Match Score:</label>
-          <input id="rec-score-input" type="range" min="0" max="100" step="5" value="${min_score}"
-            oninput="document.getElementById('rec-score-val').textContent = this.value + '%'" class="w-36 accent-blue-600" />
-          <span id="rec-score-val" class="text-xs font-bold text-blue-600 w-9">${min_score}%</span>
-          <button onclick="applyRecFilter()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition">Apply</button>
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200/90 rounded-2xl px-5 py-4 shadow-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <label for="rec-score-input" class="text-sm font-semibold text-slate-700">Min Match Score:</label>
+            <input id="rec-score-input" type="range" min="0" max="100" step="5" value="${min_score}"
+              oninput="document.getElementById('rec-score-val').textContent = this.value + '%'" class="w-40 accent-blue-600 cursor-pointer" />
+            <span id="rec-score-val" class="text-sm font-bold text-blue-600 w-10">${min_score}%</span>
+            <button onclick="applyRecFilter()" class="${UI.btnDark}">Apply Filter</button>
+          </div>
+          <span class="text-sm text-slate-500">Matched from your AI resume analysis</span>
         </div>
-        <span class="text-xs text-slate-500">Matched from your AI resume analysis</span>
-      </div>
 
-      ${!state.recommendedJobs.length ? `
-        <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm space-y-2">
-          <p class="text-sm font-semibold text-slate-700">No recommended jobs found at ${min_score}% or higher.</p>
-          <p class="text-xs text-slate-500">Make sure you uploaded &amp; processed your PDF resume in <strong>My Profile &amp; Resume</strong>, and lower the score filter above.</p>
-        </div>
-      ` : `
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          ${state.recommendedJobs.map((item) => {
-            const score = Math.max(0, Math.min(100, Math.round(item.final_score ?? 0)));
-            const jid = escapeHtml(item.job_id || "");
-            const barColor = score >= 75 ? "bg-emerald-500" : (score >= 50 ? "bg-blue-500" : "bg-amber-500");
-            return `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(item.job_title || item.title || "Recommended Role")}</h3>
-                  <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700 shrink-0">${score}%</span>
-                </div>
-                <div>
-                  <div class="text-[11px] text-slate-500 mb-1">Match Score</div>
-                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full ${barColor} rounded-full transition-all" style="width:${score}%"></div>
+        ${!state.recommendedJobs.length ? `
+          <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm space-y-2">
+            <p class="text-base font-bold text-slate-800">No recommended jobs found at ${min_score}% or higher.</p>
+            <p class="text-sm text-slate-500">Make sure you uploaded &amp; processed your PDF resume in <strong>My Profile &amp; Resume</strong>, and try lowering the score filter above.</p>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            ${state.recommendedJobs.map((item) => {
+              const score = Math.max(0, Math.min(100, Math.round(item.final_score ?? 0)));
+              const jid = escapeHtml(item.job_id || "");
+              const barColor = score >= 75 ? "bg-emerald-500" : (score >= 50 ? "bg-blue-500" : "bg-amber-500");
+              return `
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-6 space-y-5 shadow-sm hover:shadow-md transition">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="text-lg font-bold text-slate-900">${escapeHtml(item.job_title || item.title || "Recommended Role")}</h3>
+                    <span class="px-3 py-1 text-sm font-bold rounded-full bg-emerald-100 text-emerald-700 shrink-0">${score}%</span>
                   </div>
-                </div>
-                <div class="flex gap-2">
-                  <button onclick="applyJob('${jid}')" class="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">Apply</button>
-                  <button onclick="explainJob('${jid}')" class="px-3 py-2 border border-slate-300 hover:bg-slate-50 text-xs font-semibold rounded-lg transition">Explain Match</button>
-                </div>
-              </div>`;
-          }).join("")}
-        </div>
-        ${total_pages > 1 ? `
-          <div class="mt-6 flex items-center justify-center gap-3">
-            <button onclick="changeRecPage(${page - 1})" ${page <= 1 ? "disabled" : ""} class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40">Previous</button>
-            <span class="text-xs font-medium text-slate-600">Page ${page} of ${total_pages}</span>
-            <button onclick="changeRecPage(${page + 1})" ${page >= total_pages ? "disabled" : ""} class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40">Next</button>
-          </div>` : ""}
-      `}`;
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500 mb-1.5">AI Match Score</div>
+                    <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full transition-all" style="width:${score}%"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5 pt-1">
+                    <button onclick="applyJob('${jid}')" class="${UI.btnPrimary} flex-1">Apply Now</button>
+                    <button onclick="explainJob('${jid}')" class="${UI.btnSoftBlue}">Explain Match</button>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+          ${total_pages > 1 ? `
+            <div class="pt-2 flex items-center justify-center gap-4">
+              <button onclick="changeRecPage(${page - 1})" ${page <= 1 ? "disabled" : ""} class="${UI.btnSecondary} px-5">Previous</button>
+              <span class="text-sm font-semibold text-slate-600">Page ${page} of ${total_pages}</span>
+              <button onclick="changeRecPage(${page + 1})" ${page >= total_pages ? "disabled" : ""} class="${UI.btnSecondary} px-5">Next</button>
+            </div>` : ""}
+        `}
+      </div>`;
     return;
   }
 
@@ -983,9 +1142,9 @@ function renderView() {
 
     if (!state.applications.length) {
       main.innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm space-y-2">
-          <p class="text-sm font-semibold text-slate-700">No applications yet.</p>
-          <p class="text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm space-y-2">
+          <p class="text-base font-bold text-slate-800">No applications yet.</p>
+          <p class="text-sm text-slate-500">
             ${state.appsRouteError
               ? "Could not load the applications list. Verify ROUTES_CONFIG in backend/main.py."
               : "Applications will appear here as soon as candidates apply."}
@@ -994,82 +1153,113 @@ function renderView() {
       return;
     }
 
-    main.innerHTML = `
-      <div class="bg-white border border-slate-200 rounded-2xl overflow-x-auto shadow-sm">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 tracking-wide">
-            <tr>
-              <th class="px-5 py-3.5">${isStaff ? "Candidate" : "Job"}</th>
-              <th class="px-5 py-3.5">${isStaff ? "Applied For" : "Location"}</th>
-              <th class="px-5 py-3.5">Status</th>
-              ${isStaff ? `<th class="px-5 py-3.5 text-right">AI Tools</th>` : ""}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${state.applications.map((app) => {
-              const aid = escapeHtml(app._id || app.id || "");
-              const cid = escapeHtml(app.candidate_id || "");
-              const jid = escapeHtml(app.job_id || "");
-              const candName = getAppCandidateName(app);
-              const candEmail = getAppCandidateEmail(app);
-              const hasResume = getAppHasResume(app);
-              const jobTitle = getAppJobTitle(app);
-              const jobLoc = getAppJobLocation(app);
-              const currentStatus = (app.status || "pending").toLowerCase();
-              const statuses = ["pending", "shortlisted", "interview", "selected", "rejected"];
-              const statusOptions = statuses.includes(currentStatus) ? statuses : [currentStatus, ...statuses];
+    const filterTabs = ["all", "pending", "shortlisted", "interview", "selected", "rejected"];
+    const counts = { all: state.applications.length };
+    for (const app of state.applications) {
+      const s = (app.status || "pending").toLowerCase();
+      counts[s] = (counts[s] || 0) + 1;
+    }
+    const filteredApps = state.appStatusFilter === "all"
+      ? state.applications
+      : state.applications.filter((a) => (a.status || "pending").toLowerCase() === state.appStatusFilter);
 
-              return `
-                <tr class="hover:bg-slate-50/70 transition">
-                  <td class="px-5 py-3.5">
-                    ${isStaff ? `
-                      <div class="flex items-center gap-2">
-                        <span class="font-semibold text-slate-900">${escapeHtml(candName)}</span>
-                        ${hasResume
-                          ? `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Resume</span>`
-                          : `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-500">No PDF</span>`}
-                      </div>
-                      ${candEmail ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(candEmail)}</div>` : ""}
-                    ` : `
-                      <div class="font-semibold text-slate-900">${escapeHtml(jobTitle)}</div>
-                    `}
-                  </td>
-                  <td class="px-5 py-3.5">
-                    ${isStaff ? `
-                      <div class="font-medium text-slate-800">${escapeHtml(jobTitle)}</div>
-                      ${jobLoc ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(jobLoc)}</div>` : ""}
-                    ` : `
-                      <div class="text-slate-600">${escapeHtml(jobLoc || "—")}</div>
-                    `}
-                  </td>
-                  <td class="px-5 py-3.5">
-                    ${isStaff ? `
-                      <select onchange="updateAppStatus('${aid}', this.value)"
-                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border capitalize focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${statusSelectClasses(currentStatus)}">
-                        ${statusOptions.map((st) => `
-                          <option value="${st}" ${currentStatus === st ? "selected" : ""} class="bg-white text-slate-900 capitalize">
-                            ${st.charAt(0).toUpperCase() + st.slice(1)}
-                          </option>`).join("")}
-                      </select>
-                    ` : statusBadge(currentStatus)}
-                  </td>
-                  ${isStaff ? `
-                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                      <div class="inline-flex items-center gap-2">
-                        <button onclick="openRagForCandidate('${cid}')"
-                          class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                          Ask AI
-                        </button>
-                        <button onclick="openInterviewForApplication('${cid}', '${jid}')"
-                          class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
-                          Interview Prep
-                        </button>
-                      </div>
-                    </td>` : ""}
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
+    main.innerHTML = `
+      <div class="max-w-7xl mx-auto space-y-5">
+        <div class="flex flex-wrap gap-2.5">
+          ${filterTabs.filter((k) => k === "all" || counts[k]).map((k) => {
+            const active = state.appStatusFilter === k;
+            const label = k.charAt(0).toUpperCase() + k.slice(1);
+            return `
+              <button onclick="setAppStatusFilter('${k}')"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                  active
+                    ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                }">
+                <span>${label}</span>
+                <span class="px-2 py-0.5 text-xs rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}">${counts[k] || 0}</span>
+              </button>`;
+          }).join("")}
+        </div>
+
+        <div class="bg-white border border-slate-200/90 rounded-2xl overflow-x-auto shadow-sm">
+          ${!filteredApps.length ? `
+            <div class="p-10 text-center text-sm text-slate-500">No applications with status <strong>${escapeHtml(state.appStatusFilter)}</strong>.</div>
+          ` : `
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500 tracking-wide">
+                <tr>
+                  <th class="px-6 py-4">${isStaff ? "Candidate" : "Job"}</th>
+                  <th class="px-6 py-4">${isStaff ? "Applied For" : "Location"}</th>
+                  <th class="px-6 py-4">Status</th>
+                  ${isStaff ? `<th class="px-6 py-4 text-right">AI Tools</th>` : ""}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filteredApps.map((app) => {
+                  const aid = escapeHtml(app._id || app.id || "");
+                  const cid = escapeHtml(app.candidate_id || "");
+                  const jid = escapeHtml(app.job_id || "");
+                  const candName = getAppCandidateName(app);
+                  const candEmail = getAppCandidateEmail(app);
+                  const hasResume = getAppHasResume(app);
+                  const jobTitle = getAppJobTitle(app);
+                  const jobLoc = getAppJobLocation(app);
+                  const currentStatus = (app.status || "pending").toLowerCase();
+                  const statuses = ["pending", "shortlisted", "interview", "selected", "rejected"];
+                  const statusOptions = statuses.includes(currentStatus) ? statuses : [currentStatus, ...statuses];
+
+                  return `
+                    <tr class="hover:bg-slate-50/70 transition">
+                      <td class="px-6 py-4">
+                        ${isStaff ? `
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-slate-900">${escapeHtml(candName)}</span>
+                            ${hasResume
+                              ? `<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Resume</span>`
+                              : `<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-500">No PDF</span>`}
+                          </div>
+                          ${candEmail ? `<div class="text-xs text-slate-500 mt-1">${escapeHtml(candEmail)}</div>` : ""}
+                        ` : `
+                          <div class="font-bold text-slate-900">${escapeHtml(jobTitle)}</div>
+                        `}
+                      </td>
+                      <td class="px-6 py-4">
+                        ${isStaff ? `
+                          <div class="font-semibold text-slate-800">${escapeHtml(jobTitle)}</div>
+                          ${jobLoc ? `<div class="text-xs text-slate-500 mt-1">${escapeHtml(jobLoc)}</div>` : ""}
+                        ` : `
+                          <div class="text-slate-700">${escapeHtml(jobLoc || "—")}</div>
+                        `}
+                      </td>
+                      <td class="px-6 py-4">
+                        ${isStaff ? `
+                          <select onchange="updateAppStatus('${aid}', this.value)"
+                            class="min-w-[140px] px-3.5 py-2 text-sm font-semibold rounded-xl border capitalize focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${statusSelectClasses(currentStatus)}">
+                            ${statusOptions.map((st) => `
+                              <option value="${st}" ${currentStatus === st ? "selected" : ""} class="bg-white text-slate-900 capitalize">
+                                ${st.charAt(0).toUpperCase() + st.slice(1)}
+                              </option>`).join("")}
+                          </select>
+                        ` : statusBadge(currentStatus)}
+                      </td>
+                      ${isStaff ? `
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
+                          <div class="inline-flex items-center gap-2.5">
+                            <button onclick="openRagForCandidate('${cid}')" class="${UI.btnSecondary}">
+                              ${icon("chat", "w-4 h-4")} Ask AI
+                            </button>
+                            <button onclick="openInterviewForApplication('${cid}', '${jid}')" class="${UI.btnSoftBlue}">
+                              ${icon("mic", "w-4 h-4")} Interview Prep
+                            </button>
+                          </div>
+                        </td>` : ""}
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          `}
+        </div>
       </div>`;
     return;
   }
@@ -1082,23 +1272,22 @@ function renderView() {
     const cleanSources = getCleanRagSources(state.ragResult?.sources);
 
     main.innerHTML = `
-      <div class="max-w-3xl space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="${UI.card} space-y-5">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Ask AI About a Candidate's Resume</h2>
-            <p class="text-xs text-slate-500 mt-1">Select a candidate and ask any question about their experience, skills, or projects.</p>
+            <h2 class="text-lg font-bold text-slate-900">Ask AI About a Candidate's Resume</h2>
+            <p class="text-sm text-slate-500 mt-1">Select a candidate and ask any question about their experience, skills, or projects.</p>
           </div>
 
           ${!candidates.length ? `
-            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 text-xs">
+            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 text-sm">
               No candidates available yet. Once a candidate applies to one of your jobs, they will appear here automatically.
             </div>
           ` : `
-            <form onsubmit="askRag(event)" class="space-y-4">
+            <form onsubmit="askRag(event)" class="space-y-5">
               <div>
-                <label for="rag-cand-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Candidate *</label>
-                <select id="rag-cand-id" required
-                  class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="rag-cand-id" class="${UI.label}">Candidate *</label>
+                <select id="rag-cand-id" required class="${UI.select} py-3">
                   <option value="">Select a candidate…</option>
                   ${candidates.map((c) => {
                     const skillHint = c.skills.length ? ` • ${c.skills.slice(0, 3).join(", ")}` : "";
@@ -1109,34 +1298,34 @@ function renderView() {
                 </select>
               </div>
               <div>
-                <label for="rag-question" class="block text-xs font-semibold text-slate-700 mb-1.5">Question * (min 3 chars)</label>
-                <textarea id="rag-question" rows="3" required minlength="3"
+                <label for="rag-question" class="${UI.label}">Question * (min 3 chars)</label>
+                <textarea id="rag-question" rows="4" required minlength="3"
                   placeholder="What FastAPI, MongoDB, or AI projects has this candidate built?"
-                  class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.ragQuestion)}</textarea>
+                  class="${UI.input}">${escapeHtml(state.ragQuestion)}</textarea>
               </div>
-              <button id="rag-submit-btn" type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition">
-                Ask AI
+              <button id="rag-submit-btn" type="submit" class="${UI.btnPrimaryLg}">
+                ${icon("chat", "w-4 h-4")} Ask AI
               </button>
             </form>
           `}
         </div>
 
         ${state.ragResult ? `
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="${UI.card} space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-900">AI Answer</h3>
-              <span class="text-xs font-medium text-slate-500">${escapeHtml(answeredCand?.name || "Candidate")}</span>
+              <h3 class="text-base font-bold text-slate-900">AI Answer</h3>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-600">${escapeHtml(answeredCand?.name || "Candidate")}</span>
             </div>
-            <div class="p-4 bg-blue-50/60 border border-blue-100 rounded-xl text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(state.ragResult.answer || "")}</div>
+            <div class="p-5 bg-blue-50/60 border border-blue-100 rounded-xl text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(state.ragResult.answer || "")}</div>
             ${cleanSources.length ? `
-              <details class="pt-2 border-t border-slate-100">
-                <summary class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer select-none">
+              <details class="pt-3 border-t border-slate-100">
+                <summary class="text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none">
                   View supporting resume excerpts (${cleanSources.length})
                 </summary>
-                <div class="mt-3 space-y-2.5">
+                <div class="mt-3 space-y-3">
                   ${cleanSources.map((src) => `
-                    <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 leading-relaxed space-y-2">
-                      ${src.matchPct !== null ? `<div class="flex justify-end"><span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${src.matchPct}% relevant</span></div>` : ""}
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed space-y-2">
+                      ${src.matchPct !== null ? `<div class="flex justify-end"><span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${src.matchPct}% relevant</span></div>` : ""}
                       <p class="whitespace-pre-wrap">${escapeHtml(src.text)}</p>
                     </div>`).join("")}
                 </div>
@@ -1153,26 +1342,25 @@ function renderView() {
     const jobOptions = getJobOptions();
 
     main.innerHTML = `
-      <div class="max-w-3xl space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="${UI.card} space-y-5">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Generate Tailored Interview Questions</h2>
-            <p class="text-xs text-slate-500 mt-1">Select a candidate and target role to generate customized questions using their resume and the job description.</p>
+            <h2 class="text-lg font-bold text-slate-900">Generate Tailored Interview Questions</h2>
+            <p class="text-sm text-slate-500 mt-1">Select a candidate and target role to generate customized questions using their resume and the job description.</p>
           </div>
 
           ${!candidates.length || !jobOptions.length ? `
-            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 text-xs">
+            <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 text-sm">
               ${!jobOptions.length
                 ? "Create a job posting first to generate tailored interview questions."
                 : "No candidates available yet. Once someone applies to your job, you can select them here."}
             </div>
           ` : `
-            <form onsubmit="generateQuestions(event)" class="space-y-4">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onsubmit="generateQuestions(event)" class="space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label for="int-cand-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Candidate *</label>
-                  <select id="int-cand-id" required
-                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <label for="int-cand-id" class="${UI.label}">Candidate *</label>
+                  <select id="int-cand-id" required class="${UI.select} py-3">
                     <option value="">Select a candidate…</option>
                     ${candidates.map((c) => {
                       const pdfHint = c.hasResume ? "" : " (No resume uploaded)";
@@ -1182,9 +1370,8 @@ function renderView() {
                   </select>
                 </div>
                 <div>
-                  <label for="int-job-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Job Role *</label>
-                  <select id="int-job-id" required
-                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <label for="int-job-id" class="${UI.label}">Job Role *</label>
+                  <select id="int-job-id" required class="${UI.select} py-3">
                     <option value="">Select a job…</option>
                     ${jobOptions.map((j) => {
                       const label = `${j.title}${j.location ? ` — ${j.location}` : ""}`;
@@ -1193,18 +1380,18 @@ function renderView() {
                   </select>
                 </div>
               </div>
-              <button id="int-submit-btn" type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition">
-                Generate Interview Questions
+              <button id="int-submit-btn" type="submit" class="${UI.btnPrimaryLg}">
+                ${icon("sparkles", "w-4 h-4")} Generate Interview Questions
               </button>
             </form>
           `}
         </div>
 
         ${state.interviewResult ? `
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <h3 class="text-base font-bold text-slate-900">${escapeHtml(state.interviewResult.job_title || "Interview Script")}</h3>
-              <span class="text-xs text-slate-400">${escapeHtml(state.interviewResult.generated_at ? new Date(state.interviewResult.generated_at).toLocaleString() : "")}</span>
+          <div class="${UI.card} space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(state.interviewResult.job_title || "Interview Script")}</h3>
+              <span class="text-xs font-medium text-slate-500">${escapeHtml(state.interviewResult.generated_at ? new Date(state.interviewResult.generated_at).toLocaleString() : "")}</span>
             </div>
             ${formatRichValue(state.interviewResult.interview_questions || state.interviewResult)}
           </div>` : ""}
@@ -1328,18 +1515,18 @@ async function explainJob(jobId) {
 
     document.getElementById("explain-content").innerHTML = `
       ${score !== null ? `
-        <div class="p-4 bg-gradient-to-r from-emerald-50 to-blue-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-4">
+        <div class="p-5 bg-gradient-to-r from-emerald-50 to-blue-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-4">
           <div>
             <div class="text-xs font-bold uppercase tracking-wide text-emerald-700">Overall Match Score</div>
-            <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(m.job_title || "")}</div>
+            <div class="text-sm text-slate-600 mt-1">${escapeHtml(m.job_title || "")}</div>
           </div>
-          <div class="text-3xl font-extrabold text-emerald-700">${score}%</div>
+          <div class="text-4xl font-extrabold text-emerald-700">${score}%</div>
         </div>` : ""}
       <div>
         <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Score Breakdown</div>
         ${formatRichValue(m)}
       </div>
-      <div class="pt-3 border-t border-slate-100">
+      <div class="pt-4 border-t border-slate-100">
         <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">AI Explanation</div>
         <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
           ${formatRichValue(res.ai_explanation)}
@@ -1414,7 +1601,7 @@ async function uploadAndProcessResume() {
     toast(err.message, "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Upload & Process Resume";
+    btn.innerHTML = `${icon("upload", "w-4 h-4")} Upload &amp; Process Resume`;
   }
 }
 
@@ -1505,7 +1692,7 @@ async function askRag(e) {
     toast(err.message, "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Ask AI";
+    btn.innerHTML = `${icon("chat", "w-4 h-4")} Ask AI`;
   }
 }
 
@@ -1533,7 +1720,7 @@ async function generateQuestions(e) {
     toast(err.message, "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Generate Interview Questions";
+    btn.innerHTML = `${icon("sparkles", "w-4 h-4")} Generate Interview Questions`;
   }
 }
 
